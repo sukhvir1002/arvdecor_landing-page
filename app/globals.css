@@ -1,0 +1,16 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{@apply bg-gradient-to-b from-gray-50 to-white text-gray-900 antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(2,6,23,0.035) 1px,transparent 1px);background-size:22px 22px;}
+.container{@apply max-w-7xl mx-auto px-4}
+.card{@apply bg-white/80 backdrop-blur rounded-2xl shadow-[0_10px_30px_rgba(2,6,23,0.06)]}
+.btn{@apply inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold}
+.btn-primary{@apply btn bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white hover:brightness-110 transition}
+.btn-outline{@apply btn border border-gray-300 bg-white hover:bg-gray-50}
+.section{@apply container py-12 md:py-16}
+.badge{@apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium bg-gray-100}
+.scrollbar-hide::-webkit-scrollbar{display:none}
+.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+img{color:transparent}

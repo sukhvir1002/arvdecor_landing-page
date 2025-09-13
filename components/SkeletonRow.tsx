@@ -1,0 +1,1 @@
+export default function SkeletonRow(){return (<div className="flex gap-4 animate-pulse">{Array.from({length:4}).map((_,i)=>(<div key={i} className="min-w-[240px] w-[240px] h-56 bg-gray-200 rounded-2xl" />))}</div>);}
