@@ -4,11 +4,22 @@ import { useEffect, useState } from "react";
 type Theme={id:string;name:string;slug:string;images:string[];priceFrom?:number;shortDesc?:string;isFeatured?:boolean;active?:boolean;whatsIncluded?:string[];upgrades?:{name:string;price:number}[]};
 type Category={id:string;title:string;sortOrder?:number;themes:Theme[];active?:boolean;};
 type Data={categories:Category[];offers?:any[]};
-async function uploadFile(file:File, token:string){
-  const fd=new FormData(); fd.append("file",file);
-  const res=await fetch("/api/upload",{method:"POST",headers:{"Authorization":"Bearer "+token},body:fd});
-  if(!res.ok) throw new Error("Upload failed"); const js=await res.json(); return js.url as string;
+async function uploadFile(file: File, token: string){
+  const fd = new FormData(); fd.append("file", file);
+  const res = await fetch("/api/upload", {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + token },
+    body: fd
+  });
+  if (!res.ok) {
+    let message = "Upload failed";
+    try { const j = await res.json(); if (j?.error) message = j.error; } catch {}
+    throw new Error(message);
+  }
+  const js = await res.json();
+  return js.url as string;
 }
+
 export default function AdminPage(){
   const [password,setPassword]=useState(""); const [token,setToken]=useState<string|null>(null);
   const [data,setData]=useState<Data>({categories:[]}); const [selectedCatId,setSelectedCatId]=useState<string>("");
